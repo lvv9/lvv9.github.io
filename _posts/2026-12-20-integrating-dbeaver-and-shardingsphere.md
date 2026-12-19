@@ -6,7 +6,7 @@
 ## shardingsphere-jdbc-core
 在安装DBeaver后第一步需要用ShardingSphere-JDBC驱动+数据库驱动实现间接访问数据库。
 因而可以通过database--Driver Manager来新建ShardingSphere-JDBC驱动。
-由于较新的驱动将原因大包拆成了不同的小包，这里为了省事使用shardingsphere-jdbc-core来进行连接：
+由于较新的驱动将原来的大包拆成了不同的小包，这里为了省事使用shardingsphere-jdbc-core来进行连接：
 关键在于驱动lib中添加shardingsphere-jdbc-core+数据库驱动+数据库连接池（如druid）maven坐标。
 
 ## connection
@@ -39,7 +39,7 @@ rules:
 ```
 
 ## JDK
-以上配置好后，进行连接报错instrument无法找到，这是由于mac版自带的jre是阉割后的：
+以上配置好后，进行连接报错instrument无法找到，这是由于mac版自带的jre是裁剪后的：
 ```shell
 /Applications/DBeaver.app/Contents/Eclipse/jre/Contents/Home/bin/java --list-modules | grep java.instrument
 ```
