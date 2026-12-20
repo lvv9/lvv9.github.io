@@ -59,6 +59,16 @@ T1执行select for update加锁同update。
 以下通过DBeaver执行，需设置：Editors——SQL Editor——Open separate connection for each editor: Always
 及每个SQL Editor选择Manual Commit
 ```SQL
+CREATE TABLE `GapTest` (
+  `TransactionDate` varchar(100) COLLATE utf8mb4_bin DEFAULT NULL,
+  `Number` varchar(100) COLLATE utf8mb4_bin DEFAULT NULL,
+  UNIQUE KEY `GapTest_TransactionDate_IDX` (`TransactionDate`,`Number`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+INSERT INTO sharding.GapTest (TransactionDate,`Number`) VALUES
+	 ('20260101','1'),
+	 ('20260101','2'),
+	 ('20260102','1');
+
 T1
 begin;
 select * from GapTest gt where gt.TransactionDate = '20260102' and gt.`Number` <= '1' for update;
