@@ -83,4 +83,17 @@ commit;
 
 T2
 rollback;
+
+T1
+begin;
+select * from GapTest gt where gt.TransactionDate = '20260102' and gt.`Number` < '1' for update;
+select * from GapTest gt where gt.TransactionDate = '20260102' and gt.`Number` = '1' for update;
+
+T2
+begin;
+insert into GapTest values ('20260103', '2');
+commit;
+
+T1
+commit;
 ```
