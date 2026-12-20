@@ -55,3 +55,22 @@ T1执行select for update加锁同update。
 一般乐观update前，会先不加锁select，如果数据不存在，不进行update而执行其它操作。而select for update在数据不存在的情况下一开始就会把gap锁住，造成后续insert的阻塞。
 
 总的来说，在使用MySQL的事务时，最好用CAS的方式操作。而对于Oracle，因为没有gap lock，所以都是可以的。
+
+以下通过DBeaver执行，需设置：Editors——SQL Editor——Open separate connection for each editor: Always
+及每个SQL Editor选择Manual Commit
+```SQL
+T1
+begin;
+select * from GapTest gt where gt.TransactionDate = '20260102' and gt.`Number` <= '1' for update;
+
+T2
+begin;
+insert into GapTest values ('20260103', '2');
+【阻塞直到T1结束】
+
+T1
+commit;
+
+T2
+rollback;
+```
